@@ -460,6 +460,19 @@ If a source does not provide upload times for a release,
 that release is not filtered out by this setting.
 {{% /note %}}
 
+This setting can also be configured in your `pyproject.toml`:
+
+```toml
+[tool.poetry.config]
+solver.min-release-age = 7
+```
+
+Values set in `[tool.poetry.config]` take precedence over
+[project-local configuration]({{< relref "#project-local-configuration" >}})
+and global configuration.
+They can still be overridden by the `POETRY_SOLVER_MIN_RELEASE_AGE`
+environment variable.
+
 ### `solver.min-release-age-exclude`
 
 **Type**: `array`
@@ -483,11 +496,27 @@ regardless of their upload age.
 poetry config solver.min-release-age-exclude "my-package,other-package"
 ```
 
+<<<<<<< HEAD
 ```toml title="poetry.toml"
 [solver]
 min-release-age-exclude = ["my-package", "other-package"]
 ```
 
+=======
+This setting can also be configured in your `pyproject.toml`:
+
+```toml
+[tool.poetry.config]
+solver.min-release-age-exclude = ["my-package", "other-package"]
+```
+
+Values set in `[tool.poetry.config]` take precedence over
+[project-local configuration]({{< relref "#project-local-configuration" >}})
+and global configuration.
+They can still be overridden by the `POETRY_SOLVER_MIN_RELEASE_AGE_EXCLUDE`
+environment variable.
+
+>>>>>>> 072c82f1 (feat: add support for project-specific min-release-age configuration)
 ### `solver.min-release-age-exclude-source`
 
 **Type**: `array`
@@ -512,11 +541,27 @@ Sources can be referenced by the name defined in `pyproject.toml` or by URL.
 poetry config solver.min-release-age-exclude-source "private-repo,https://example.com/simple/"
 ```
 
+<<<<<<< HEAD
 ```toml title="poetry.toml"
 [solver]
 min-release-age-exclude-source = ["private-repo", "https://example.com/simple/"]
 ```
 
+=======
+This setting can also be configured in your `pyproject.toml`:
+
+```toml
+[tool.poetry.config]
+solver.min-release-age-exclude-source = ["private-repo", "https://example.com/simple/"]
+```
+
+Values set in `[tool.poetry.config]` take precedence over
+[project-local configuration]({{< relref "#project-local-configuration" >}})
+and global configuration.
+They can still be overridden by the `POETRY_SOLVER_MIN_RELEASE_AGE_EXCLUDE_SOURCE`
+environment variable.
+
+>>>>>>> 072c82f1 (feat: add support for project-specific min-release-age configuration)
 ### `system-git-client`
 
 **Type**: `boolean`
